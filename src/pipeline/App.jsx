@@ -344,7 +344,7 @@ function You({ contact, onActive }) {
       <div className="contact">
         <ContactRow label="Email" value={contact?.email} href={contact?.mailto} icon="mail" />
         <ContactRow label="Phone" value={contact?.phone} href={contact?.tel} icon="phone" />
-        <ContactRow label="GitHub" value="DeviousCardi" href={links.github} icon="github" external />
+        <ContactRow label="GitHub" value="DeviousCardinal00" href={links.github} icon="github" external />
         <ContactRow label="LinkedIn" value="aarav-jadav" href={links.linkedin} icon="linkedin" external />
         <a className="crow crow--pdf" href={person.resumePdf} download>
           <span className="crow__label"><Icon name="download" /> Resume</span>

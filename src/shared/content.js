@@ -1,5 +1,5 @@
 // Single source of truth for every variant. Every fact here comes from the
-// resume (../Jobs/main_4.tex). Do not add numbers that are not on the resume.
+// resume (../Jobs/resume/main_4.tex). Do not add numbers that are not on the resume.
 
 export const person = {
   name: 'Aarav Sunil Jadav',
@@ -22,7 +22,7 @@ export const contactParts = {
 }
 
 export const links = {
-  github: 'https://github.com/DeviousCardi',
+  github: 'https://github.com/DeviousCardinal00',
   linkedin: 'https://www.linkedin.com/in/aarav-jadav-b92a9122b/',
 }
 
@@ -45,14 +45,15 @@ export const experience = [
     start: '2024-06',
     place: 'India',
     items: [
-      { tag: 'LEAD', system: 'platform', headline: 'Tech lead for 7+ engineers', text: 'Kubernetes-based, multi-tenant SOC platform serving 30+ enterprise customers. I own architecture, releases and 24/7 on-call support.' },
-      { tag: 'INGEST', system: 'rust-ingest', headline: 'Rebuilt log ingestion in Rust', text: 'Replaced JVM services and their network hand-offs with a memory-mapped circular buffer that spills to disk under backpressure. Sustains 100,000 logs/sec without GC pauses or data loss, at 33% lower compute cost. Fuzz-tested the log parsers against malformed and adversarial input.', metric: 'ingest' },
-      { tag: 'STORE', system: 'clickhouse', headline: 'Moved storage from OpenSearch to ClickHouse', text: 'After running Kafka, Airflow and Databricks in production trials, moved to a purpose-built pipeline on distributed ClickHouse. ReplicatedMergeTree tables with ZSTD codecs, LowCardinality encoding, typed JSON fields and bloom-filter skip indexes. Storage cost down 68%, CPU down 10%, at 10 TB/day ingest with sub-second search over billions of events.', metric: 'storage' },
-      { tag: 'AUTH', system: 'iam', headline: 'Built the IAM service end to end', text: 'AWS IAM-style allow/deny policies evaluated per request, REST and gRPC APIs, and enterprise federation through SAML, OIDC and LDAP.' },
-      { tag: 'SOAR', system: 'soar', headline: 'AI-enabled SOAR platform', text: 'Alert enrichment, playbook response and case merging over RabbitMQ queues. Similarity scoring auto-closes duplicate and low-priority cases, raising cases handled per analyst by 75%. Added a RAG-based query interface for threat hunters.', metric: 'cases' },
-      { tag: 'UEBA', system: 'ueba', headline: 'UEBA detection models in Python', text: 'Isolation Forest, autoencoder, GNN and Random Forest models over user and entity activity. Detection coverage up 25%, false positives down 82%.', metric: 'fp' },
-      { tag: 'CI/CD', system: 'actions', headline: 'Jenkins to GitHub Actions', text: 'Pipelines deploying SOAR and UEBA on GCP and IAM and other services on Azure, provisioning with Terraform and configuring with Ansible.' },
-      { tag: 'OBS', system: 'observability', headline: 'Observability service', text: 'Prometheus-style health, ingest throughput, queue depth, backpressure and per-tenant usage, with a TypeScript/React dashboard and threshold alerts used by the on-call team.' },
+      { tag: 'LEAD', system: 'platform', headline: 'Lead', text: 'Tech lead for 7+ engineers on a Kubernetes-based, multi-tenant SOC platform serving 30+ enterprise customers. I own architecture, releases and 24/7 on-call.' },
+      { tag: 'COLLECT', system: 'collect', headline: 'Collect', text: 'Built the customer-side collection layer: agentless polling for cloud products, and an on-prem agent that receives syslog over TCP/UDP from firewalls, switches and on-prem products and forwards it over TLS RELP and TLS protobuf-framed TCP. Tested above 30,000 EPS on a 2-core CPU.' },
+      { tag: 'PROCESS', system: 'rust-ingest', headline: 'Process', text: 'Rebuilt the data pipeline from JVM services in Rust: decoding, normalisation, tagging and enrichment of every event. Replaced network hand-offs with a memory-mapped circular buffer that spills to disk under backpressure. Sustains 100,000 logs/sec with no GC pauses or data loss on 33% less compute. Fuzz-tested the parsers against malformed and adversarial input.', metric: 'ingest' },
+      { tag: 'STORE', system: 'clickhouse', headline: 'Store', text: 'After production trials of Kafka, Airflow and Databricks, moved from OpenSearch to distributed ClickHouse (ReplicatedMergeTree, ZSTD, LowCardinality, typed JSON, bloom-filter skip indexes). Storage cost down 68%, CPU down 10%, at 10 TB/day with sub-second search over billions of events.', metric: 'storage' },
+      { tag: 'DETECT', system: 'ueba', headline: 'Detect', text: 'Built detection in two layers: static correlation rules over the normalised stream, plus UEBA in Python (Isolation Forest, autoencoder, GNN, Random Forest) for user and entity behaviour. Detection coverage up 25%, false positives down 82%.', metric: 'fp' },
+      { tag: 'INTEL', system: 'threat-intel', headline: 'Threat intel', text: 'Built a day-0 threat-intel pipeline that scrapes newly published advisories, applies LLM-based tagging to classify them and generate recommendations, publishes them to customers, and runs an IOC sweep across customer telemetry the same day.' },
+      { tag: 'AUTH', system: 'iam', headline: 'Control access', text: 'Independently built the IAM service end to end: AWS IAM-style allow/deny policies evaluated per request, REST and gRPC APIs, and SAML, OIDC and LDAP federation. It enforces tenant- and role-scoped access across the SIEM, SOAR and threat-intel dashboards.' },
+      { tag: 'SOAR', system: 'soar', headline: 'Respond', text: 'Built an AI-enabled SOAR platform for alert enrichment, playbook response and case merging over RabbitMQ. Similarity scoring auto-closes duplicate and low-priority cases, raising cases handled per analyst by 75%. Added a RAG-based query interface for threat hunters.', metric: 'cases' },
+      { tag: 'OPS', system: 'observability', headline: 'Operate', text: 'Built a Prometheus-style observability service (health, ingest throughput, queue depth, backpressure, per-tenant usage) with a TypeScript/React dashboard and alerts for on-call. Migrated CI/CD from Jenkins to GitHub Actions, deploying to GCP and Azure with Terraform and Ansible.' },
     ],
   },
   {
@@ -63,9 +64,7 @@ export const experience = [
     start: '2025-06',
     place: 'Remote',
     items: [
-      { tag: 'OWN', system: 'open-source', headline: 'Created and maintain SpecMatrix', text: 'Built a Rust compatibility tester for observability backends as my own open-source project.', links: [
-        { label: 'Repository', url: 'https://github.com/DeviousCardi/specmatrix' },
-      ] },
+      { tag: 'OWN', system: 'open-source', headline: 'Created and maintain SpecMatrix', text: 'Built a Rust compatibility tester for observability backends as my own open-source project.' },
       { tag: 'OSS', system: 'open-source', headline: 'Databases and query engines', text: 'ClickHouse (3 PRs, partition validation), DuckDB (hash-join row loss), GreptimeDB (3 PRs, PromQL and auth), DataFusion, Arrow Rust, Iceberg Rust, Comet, Ballista, ParadeDB and pgstream.', links: [
         { label: 'ClickHouse', url: 'https://github.com/ClickHouse/ClickHouse/pull/122419' },
         { label: 'DuckDB', url: 'https://github.com/duckdb/duckdb/pull/25718' },
@@ -124,7 +123,7 @@ export const projects = [
     when: 'Sep 2026 – present',
     status: 'Source-available · in progress',
     text: 'A self-hostable, GitHub-style Git forge: Git hosting over Smart HTTP and SSH, pull requests with inline reviews, code owners, branch protection, signed-commit policy, merge queue and auto-merge, with Cedar policy-based authorization. Security: Argon2id password hashing, CSRF protection, sign-in throttling, an audit log and cargo-deny supply-chain checks in CI, plus backup/restore and upgrade drills.',
-    url: 'https://github.com/DeviousCardi/githearth',
+    url: 'https://github.com/DeviousCardinal00/githearth',
   },
   {
     id: 'specmatrix',
@@ -133,15 +132,6 @@ export const projects = [
     when: 'Sep 2026 – present',
     status: 'Open source · built and maintained',
     text: 'My compatibility tester for observability backends. It sends edge-case log, metric and trace payloads, reads them back, and reports silent data changes alongside rejections and exact matches.',
-    url: 'https://github.com/DeviousCardi/specmatrix',
-  },
-  {
-    id: 'siem',
-    name: 'Distributed SIEM log store and query engine',
-    lang: 'Rust',
-    when: 'Jul 2026 – present',
-    status: 'In progress',
-    text: 'Tenant-aware sharding, replicated ingestion, compressed columnar storage, indexed search, automatic promotion of frequently queried JSON fields to typed columns, end-to-end policy-based access control, and a TypeScript/React investigation dashboard.',
   },
 ]
 

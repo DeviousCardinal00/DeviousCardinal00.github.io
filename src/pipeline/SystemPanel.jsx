@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useInView } from 'motion/react'
 
-const REPO = 'https://github.com/DeviousCardi/DeviousCardi.github.io'
+const REPO = 'https://github.com/DeviousCardinal00/DeviousCardinal00.github.io'
 
 // Checks this page can make about itself, right now, in the visitor's browser.
 function liveChecks() {
@@ -99,7 +99,7 @@ export function SystemPanel({ onActive }) {
         </details>
       )}
       <p className="system__source">
-        Source: <a href={REPO} target="_blank" rel="noopener noreferrer">github.com/DeviousCardi/DeviousCardi.github.io</a>
+        Source: <a href={REPO} target="_blank" rel="noopener noreferrer">github.com/DeviousCardinal00/DeviousCardinal00.github.io</a>
       </p>
     </section>
   )
