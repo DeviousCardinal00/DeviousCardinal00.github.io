@@ -48,7 +48,7 @@ export const experience = [
       { tag: 'LEAD', system: 'platform', headline: 'Lead', text: 'Tech lead for 7+ engineers on a Kubernetes-based, multi-tenant SOC platform serving 30+ enterprise customers. I own architecture, releases and 24/7 on-call.' },
       { tag: 'COLLECT', system: 'collect', headline: 'Collect', text: 'Built the customer-side collection layer: agentless polling for cloud products, and an on-prem agent that receives syslog over TCP/UDP from firewalls, switches and on-prem products and forwards it over TLS RELP and TLS protobuf-framed TCP. Tested above 30,000 EPS on a 2-core CPU.' },
       { tag: 'PROCESS', system: 'rust-ingest', headline: 'Process', text: 'Rebuilt the data pipeline from JVM services in Rust: decoding, normalisation, tagging and enrichment of every event. Replaced network hand-offs with a memory-mapped circular buffer that spills to disk under backpressure. Sustains 100,000 logs/sec with no GC pauses or data loss on 33% less compute. Fuzz-tested the parsers against malformed and adversarial input.', metric: 'ingest' },
-      { tag: 'STORE', system: 'clickhouse', headline: 'Store', text: 'After production trials of Kafka, Airflow and Databricks, moved from OpenSearch to distributed ClickHouse (ReplicatedMergeTree, ZSTD, LowCardinality, typed JSON, bloom-filter skip indexes). Storage cost down 68%, CPU down 10%, at 10 TB/day with sub-second search over billions of events.', metric: 'storage' },
+      { tag: 'STORE', system: 'clickhouse', headline: 'Store', text: 'After running Kafka, Airflow and Apache Spark (PySpark) in production for 3 months, moved from OpenSearch to distributed ClickHouse (ReplicatedMergeTree, ZSTD, LowCardinality, typed JSON, bloom-filter skip indexes). Storage cost down 68%, CPU down 10%, at 10 TB/day with sub-second search over billions of events.', metric: 'storage' },
       { tag: 'DETECT', system: 'ueba', headline: 'Detect', text: 'Built detection in two layers: static correlation rules over the normalised stream, plus UEBA in Python (Isolation Forest, autoencoder, GNN, Random Forest) for user and entity behaviour. Detection coverage up 25%, false positives down 82%.', metric: 'fp' },
       { tag: 'INTEL', system: 'threat-intel', headline: 'Threat intel', text: 'Built a day-0 threat-intel pipeline that scrapes newly published advisories, applies LLM-based tagging to classify them and generate recommendations, publishes them to customers, and runs an IOC sweep across customer telemetry the same day.' },
       { tag: 'AUTH', system: 'iam', headline: 'Control access', text: 'Independently built the IAM service end to end: AWS IAM-style allow/deny policies evaluated per request, REST and gRPC APIs, and SAML, OIDC and LDAP federation. It enforces tenant- and role-scoped access across the SIEM, SOAR and threat-intel dashboards.' },
@@ -65,7 +65,7 @@ export const experience = [
     place: 'Remote',
     items: [
       { tag: 'OWN', system: 'open-source', headline: 'Created and maintain SpecMatrix', text: 'Built a Rust compatibility tester for observability backends as my own open-source project.' },
-      { tag: 'OSS', system: 'open-source', headline: 'Databases and query engines', text: 'ClickHouse (3 PRs, partition validation), DuckDB (hash-join row loss), GreptimeDB (3 PRs, PromQL and auth), DataFusion, Arrow Rust, Iceberg Rust, Comet, Ballista, ParadeDB and pgstream.', links: [
+      { tag: 'OSS', system: 'open-source', headline: 'Databases and query engines', text: 'ClickHouse (3 PRs, partition validation), DuckDB (hash-join row loss), GreptimeDB (3 PRs, PromQL and auth), DataFusion, Arrow Rust, Iceberg Rust, Comet (Spark accelerator), Ballista, ParadeDB and pgstream.', links: [
         { label: 'ClickHouse', url: 'https://github.com/ClickHouse/ClickHouse/pull/122419' },
         { label: 'DuckDB', url: 'https://github.com/duckdb/duckdb/pull/25718' },
         { label: 'GreptimeDB', url: 'https://github.com/GreptimeTeam/greptimedb/pull/9446' },
@@ -137,7 +137,7 @@ export const projects = [
 
 export const skills = [
   { group: 'Languages', items: ['Rust', 'Python', 'Java', 'TypeScript', 'JavaScript', 'C++', 'C'] },
-  { group: 'Data', items: ['ClickHouse', 'PostgreSQL', 'OpenSearch', 'SQL', 'Qdrant', 'MongoDB', 'Kafka', 'RabbitMQ', 'Airflow', 'Databricks'] },
+  { group: 'Data', items: ['ClickHouse', 'PostgreSQL', 'OpenSearch', 'SQL', 'Qdrant', 'MongoDB', 'Kafka', 'RabbitMQ', 'Airflow', 'Apache Spark'] },
   { group: 'Full-stack', items: ['React', 'Node.js', 'REST', 'gRPC', 'FastAPI', '.NET'] },
   { group: 'Infrastructure', items: ['Kubernetes', 'GCP', 'Azure', 'GitHub Actions', 'Terraform', 'Ansible', 'Prometheus', 'Docker', 'Linux'] },
   { group: 'Security', items: ['SIEM', 'UEBA', 'SOAR', 'IAM (SAML, OIDC, LDAP)', 'Fuzzing (cargo-fuzz, libFuzzer)', 'Argon2id', 'CSRF', 'cargo-deny'] },
