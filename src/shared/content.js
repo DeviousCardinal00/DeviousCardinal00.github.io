@@ -121,8 +121,8 @@ export const projects = [
     name: 'GitHearth',
     lang: 'Rust · PostgreSQL',
     when: 'Sep 2026 – present',
-    status: 'Source-available · in progress',
-    text: 'A self-hostable, GitHub-style Git forge: Git hosting over Smart HTTP and SSH, pull requests with inline reviews, code owners, branch protection, signed-commit policy, merge queue and auto-merge, with Cedar policy-based authorization. Security: Argon2id password hashing, CSRF protection, sign-in throttling, an audit log and cargo-deny supply-chain checks in CI, plus backup/restore and upgrade drills.',
+    status: 'Source-available (BSL 1.1) · in progress',
+    text: 'A self-hosted Git forge in Rust. The experimental single-node baseline shipped in November 2026: Git over Smart HTTP and SSH, pull requests with inline reviews, code owners, merge queue and branch protection, with Cedar policy-based authorization, 1,718 tests and 95% line coverage. Next is Scion, a native store of immutable changesets with transactional refs built for distributed operation, alongside a Git-compatible Hybrid mode. Security: Argon2id, CSRF protection, sign-in throttling, a chained audit log and cargo-deny supply-chain checks in CI.',
     url: 'https://github.com/DeviousCardinal00/githearth',
   },
   {
